@@ -1,0 +1,399 @@
+.inscription {
+  --form-navy: #0f294a;
+  --form-night: #07162b;
+  --form-muted: #4b5d71;
+  --form-line: #dce5ed;
+  --form-paper: #f6f9fc;
+  --form-gold: #ffe7a4;
+  color: var(--form-navy);
+  background:
+    radial-gradient(ellipse at top right, #dfedf7, transparent 42%),
+    var(--form-paper);
+  min-height: 100vh;
+  padding: 16px 16px 48px;
+}
+
+.inscription-shell {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.inscription-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.inscription-nav .text-link {
+  font-size: 0.85rem;
+  min-height: 44px;
+}
+.inscription-hero {
+  padding: clamp(24px, 4vw, 42px);
+  margin-bottom: 22px;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at top right, #24517c, transparent 66%),
+    linear-gradient(120deg, var(--form-night), var(--form-navy));
+  color: white;
+  box-shadow: 0 12px 30px #0f294a22;
+}
+.inscription-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--form-gold);
+}
+.inscription-hero .inscription-kicker {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #ffffff38;
+  border-radius: 99px;
+  background: #ffffff12;
+}
+.inscription-kicker span {
+  margin-inline: 0.35em;
+}
+.inscription-hero h1 {
+  font: 700 clamp(1.75rem, 4.3vw, 2.8rem)/1.12 var(--display);
+  max-width: 26ch;
+  margin-block: 12px;
+}
+.inscription-hero > p:last-child {
+  max-width: 72ch;
+  color: #d7e5f3;
+  line-height: 1.55;
+}
+
+.inscription-layout,
+.inscription-layout > *,
+.inscription-fields,
+.inscription-grid {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  align-content: start;
+}
+.inscription-layout {
+  gap: 22px;
+  align-items: start;
+}
+.inscription-fields > :empty:not([role]) {
+  display: none;
+}
+.inscription-fields > [role='status']:empty {
+  position: absolute;
+}
+.inscription-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.inscription-wide {
+  grid-column: 1 / -1;
+}
+.inscription-card,
+.inscription-recap {
+  border: 1px solid var(--form-line);
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 5px 20px #0f294a0c;
+}
+.inscription-card {
+  padding: clamp(16px, 2.25vw, 24px);
+}
+.inscription-step {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  border-bottom: 1px solid var(--form-line);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+.inscription-step > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--form-navy);
+  color: white;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.inscription-step h2,
+.inscription-recap h2 {
+  font-size: 1.12rem;
+  line-height: 1.28;
+}
+.inscription-step p {
+  margin-top: 3px;
+}
+.inscription-step p,
+.inscription-privacy {
+  font-size: 0.82rem;
+  color: var(--form-muted);
+  line-height: 1.5;
+}
+
+.inscription-fields label:not(.inscription-choice) {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.inscription-fields label:not(.inscription-choice) > span,
+.inscription-docs legend {
+  font-weight: 700;
+  font-size: 0.83rem;
+}
+.inscription-required {
+  color: #a51c43;
+}
+.inscription :is(input:not([type='checkbox']), select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #aebed0;
+  border-radius: 10px;
+  background: white;
+  padding: 9px 11px;
+  color: var(--form-night);
+  font: inherit;
+  font-size: 1rem;
+}
+.inscription :is(input, textarea)::placeholder {
+  color: #65758a;
+}
+.inscription textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+.inscription textarea[readonly],
+.inscription-sidebar textarea {
+  background: var(--form-paper);
+}
+.inscription :is(input, select):user-invalid {
+  border-color: #b31d49;
+}
+.inscription input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--form-navy);
+}
+.inscription input[type='checkbox']:user-invalid {
+  outline: 2px solid #b31d49;
+  outline-offset: 2px;
+}
+.inscription-docs {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.inscription-docs legend {
+  margin-bottom: 7px;
+  padding: 0;
+}
+.inscription-choice {
+  display: flex;
+  gap: 9px;
+  align-items: start;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--form-line);
+  border-radius: 10px;
+  background: var(--form-paper);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.inscription-choice:hover {
+  border-color: #8c9eb3;
+}
+.inscription-choice small {
+  display: block;
+  margin-top: 3px;
+  color: var(--form-muted);
+}
+.inscription-terms {
+  padding: 14px;
+}
+.inscription-addon {
+  padding: 12px;
+  border: 1px solid #eac774;
+  border-radius: 12px;
+  background: #fff8e5;
+}
+.inscription-addon .inscription-choice {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.inscription-count {
+  margin-top: 10px;
+  max-width: 180px;
+}
+.inscription-recap-jump {
+  justify-self: start;
+}
+
+.inscription-recap {
+  scroll-margin-top: 12px;
+  border-color: var(--form-navy);
+  overflow: hidden;
+}
+.inscription-recap-head {
+  padding: 18px 20px;
+  background: var(--form-navy);
+  color: white;
+}
+.inscription-recap h2 {
+  margin-block: 5px;
+}
+.inscription-recap-head > p:last-child {
+  color: #d7e5f3;
+  font-size: 0.84rem;
+}
+.inscription-recap-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 20px;
+  background: var(--form-gold);
+}
+.inscription-recap-price span {
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #674410;
+}
+.inscription-recap-price strong {
+  font-size: 1.2rem;
+}
+.inscription-recap-body {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px;
+  font-size: 0.86rem;
+  color: var(--form-muted);
+  line-height: 1.5;
+}
+.inscription-recap-body h3 {
+  font-size: 0.77rem;
+  color: var(--form-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+.inscription-stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.inscription-stages li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 5px;
+  border-bottom: 1px solid var(--form-line);
+}
+.inscription-stages strong {
+  color: var(--form-navy);
+  white-space: nowrap;
+}
+.inscription-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.inscription-actions button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.inscription-actions button:hover {
+  filter: brightness(0.92);
+}
+.inscription-actions .inscription-copy {
+  border-color: #aebed0;
+  background: white;
+  color: var(--form-navy);
+}
+.inscription-whatsapp {
+  background: #08694f;
+  color: white;
+}
+.inscription-email {
+  background: var(--form-navy);
+  color: white;
+}
+.inscription-feedback {
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #e6f6ef;
+  color: #075743;
+  font-size: 0.85rem;
+}
+.inscription-feedback.is-error {
+  background: #fff0f2;
+  color: #9a1742;
+}
+.inscription-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--form-night);
+  color: white;
+  font-size: 0.82rem;
+}
+.inscription-contacts h2 {
+  flex-basis: 100%;
+}
+.inscription-contacts a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.inscription-contacts a:hover {
+  text-decoration: underline;
+}
+.inscription-contacts a:focus-visible {
+  outline-color: var(--form-gold);
+}
+@media (min-width: 600px) {
+  .inscription {
+    padding-inline: 24px;
+  }
+  .inscription-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .inscription-layout {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  }
+  .inscription-recap-jump {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) and (min-height: 1050px) {
+  .inscription-sidebar {
+    position: sticky;
+    top: 16px;
+  }
+}
