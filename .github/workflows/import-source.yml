@@ -1,0 +1,58 @@
+name: Importer le projet VISAGOV1
+on:
+  push:
+    branches: [main]
+    paths: [visagov1-source.zip]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  importer:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.import.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier et importer l'archive préparée
+        id: import
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'a89c9d6bb2562d96bcd05547b48648f639fad9e1eb5c593e6baf59d655043214  visagov1-source.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile, pathlib, stat
+          with zipfile.ZipFile('visagov1-source.zip') as z:
+              for i in z.infolist():
+                  p = pathlib.PurePosixPath(i.filename)
+                  if p.is_absolute() or '..' in p.parts or p.parts[0] in ('.git','.github') or stat.S_ISLNK(i.external_attr >> 16):
+                      raise SystemExit('Entrée interdite')
+              assert z.testzip() is None
+              z.extractall('.')
+          PY
+          rm visagov1-source.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Import du projet VISAGOV1 avec comptes individuels'
+          git push origin HEAD:main
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  verifier:
+    needs: importer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.importer.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-student-auth.cjs
+      - run: pnpm run build
